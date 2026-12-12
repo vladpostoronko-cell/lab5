@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Валидация HTML и CSS — ЛР №5</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="container">
+            <a class="text-link" href="index.html#validation">← К компонентам</a>
+            <p class="eyebrow">Усложнённое задание · Компонент 09</p>
+            <h1>Форма с проверкой HTML + CSS</h1>
+            <p class="subtitle">Без JavaScript: обязательные поля, HTML-ограничения и CSS-сообщения об ошибках.</p>
+        </div>
+    </header>
+    <main class="container standalone">
+        <section class="component">
+            <h2>Заполните все поля</h2>
+            <p class="component__description">Некорректное поле выделяется, под ним появляется пояснение. Валидная форма открывает сообщение об успехе.</p>
+
+            <!-- У полей нет name: учебная форма не отправляет введённые данные в URL. -->
+            <form class="validation-form css-validation" action="validation-css.html#accepted" method="get">
+                <div class="form-field">
+                    <label for="css-name">Имя</label>
+                    <input id="css-name" type="text" placeholder="Иван Иванов" required minlength="2" maxlength="50" pattern="[A-Za-zА-Яа-яЁё]+(?:(?: |-)[A-Za-zА-Яа-яЁё]+)*" autocomplete="off" aria-describedby="css-name-error">
+                    <p class="field-error css-error" id="css-name-error">Введите имя от 2 до 50 букв. Допустимы пробел и дефис между словами.</p>
+                </div>
+                <div class="form-field">
+                    <label for="css-email">Электронная почта</label>
+                    <input id="css-email" type="email" placeholder="name@example.com" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" autocomplete="off" aria-describedby="css-email-error">
+                    <p class="field-error css-error" id="css-email-error">Введите корректный адрес, например name@example.com.</p>
+                </div>
+                <div class="form-field">
+                    <label for="css-password">Пароль</label>
+                    <input id="css-password" type="password" placeholder="Не менее 8 символов" required minlength="8" autocomplete="new-password" aria-describedby="css-password-error">
+                    <p class="field-error css-error" id="css-password-error">Пароль должен содержать минимум 8 символов.</p>
+                </div>
+                <button type="submit">Проверить данные</button>
+            </form>
+            <p class="css-success" id="accepted" role="status">Данные прошли проверку HTML. Форма заполнена корректно!</p>
+        </section>
+    </main>
+</body>
+</html>

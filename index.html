@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №5 — Вариант 7</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/timer.js"></script>
+    <script defer src="js/accordion.js"></script>
+    <script defer src="js/validation.js"></script>
+    <script defer src="js/todo.js"></script>
+    <script defer src="js/progress.js"></script>
+    <script defer src="js/font-size.js"></script>
+    <script defer src="js/hover.js"></script>
+</head>
+<body>
+    <header class="page-header">
+        <div class="container">
+            <p class="eyebrow">Веб-программирование · JavaScript</p>
+            <h1>Лабораторная работа №5</h1>
+            <p class="subtitle">Вариант 7 — семь независимых компонентов</p>
+            <nav class="component-nav" aria-label="Компоненты">
+                <a href="#timer">03. Таймер</a>
+                <a href="#accordion">05. Аккордеон</a>
+                <a href="#validation">09. Валидация</a>
+                <a href="#todo">10. To-Do</a>
+                <a href="#progress">13. Прогресс-бар</a>
+                <a href="#font-size">18. Размер шрифта</a>
+                <a href="#hover">20. Анимация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container components">
+        <!-- Компонент №3: таймер обратного отсчёта -->
+        <section class="component" id="timer">
+            <div class="component__heading">
+                <span class="component__number">03</span>
+                <h2>Таймер обратного отсчёта</h2>
+            </div>
+            <p class="component__description">Введите длительность в секундах, запустите или остановите отсчёт.</p>
+            <p class="timer__display" id="timer-display" role="timer" aria-label="Оставшееся время">00:30</p>
+            <label class="field" for="timer-seconds">
+                Время (сек.)
+                <input id="timer-seconds" type="number" min="1" max="359999" step="1" value="30">
+            </label>
+            <div class="button-row">
+                <button id="timer-start" type="button">Старт</button>
+                <button id="timer-pause" class="button-secondary" type="button" disabled>Пауза</button>
+                <button id="timer-reset" class="button-secondary" type="button">Сброс</button>
+            </div>
+            <p class="status" id="timer-status" role="status">Готов к запуску.</p>
+        </section>
+
+        <!-- Компонент №5: аккордеон; усложнение — сортировка и изменение порядка. -->
+        <section class="component" id="accordion">
+            <div class="component__heading">
+                <span class="component__number">05</span>
+                <h2>Аккордеон</h2>
+            </div>
+            <p class="component__description">Раскройте пункт, отсортируйте список или измените порядок кнопками ↑ и ↓.</p>
+            <div class="button-row">
+                <button class="button-secondary" id="accordion-asc" type="button">А → Я</button>
+                <button class="button-secondary" id="accordion-desc" type="button">Я → А</button>
+            </div>
+            <div class="accordion__list" id="accordion-list">
+                <article class="accordion__item">
+                    <div class="accordion__row">
+                        <h3>
+                            <button class="accordion__toggle" aria-expanded="false" aria-controls="answer-loops" type="button">
+                                Циклы <span aria-hidden="true">⌄</span>
+                            </button>
+                        </h3>
+                        <button class="accordion__move" data-move="-1" type="button" aria-label="Переместить циклы вверх">↑</button>
+                        <button class="accordion__move" data-move="1" type="button" aria-label="Переместить циклы вниз">↓</button>
+                    </div>
+                    <div class="accordion__answer" id="answer-loops" hidden>Циклы повторяют выполнение инструкций, пока соблюдается условие или пока не закончится перебираемая последовательность.</div>
+                </article>
+                <article class="accordion__item">
+                    <div class="accordion__row">
+                        <h3>
+                            <button class="accordion__toggle" aria-expanded="false" aria-controls="answer-arrays" type="button">
+                                Массивы <span aria-hidden="true">⌄</span>
+                            </button>
+                        </h3>
+                        <button class="accordion__move" data-move="-1" type="button" aria-label="Переместить массивы вверх">↑</button>
+                        <button class="accordion__move" data-move="1" type="button" aria-label="Переместить массивы вниз">↓</button>
+                    </div>
+                    <div class="accordion__answer" id="answer-arrays" hidden>Массив — упорядоченный набор значений с числовыми индексами, начинающимися с нуля.</div>
+                </article>
+                <article class="accordion__item">
+                    <div class="accordion__row">
+                        <h3>
+                            <button class="accordion__toggle" aria-expanded="false" aria-controls="answer-events" type="button">
+                                События <span aria-hidden="true">⌄</span>
+                            </button>
+                        </h3>
+                        <button class="accordion__move" data-move="-1" type="button" aria-label="Переместить события вверх">↑</button>
+                        <button class="accordion__move" data-move="1" type="button" aria-label="Переместить события вниз">↓</button>
+                    </div>
+                    <div class="accordion__answer" id="answer-events" hidden>События сообщают об изменениях или действиях пользователя. Обработчик выполняется, когда событие возникает.</div>
+                </article>
+                <article class="accordion__item">
+                    <div class="accordion__row">
+                        <h3>
+                            <button class="accordion__toggle" aria-expanded="false" aria-controls="answer-objects" type="button">
+                                Объекты <span aria-hidden="true">⌄</span>
+                            </button>
+                        </h3>
+                        <button class="accordion__move" data-move="-1" type="button" aria-label="Переместить объекты вверх">↑</button>
+                        <button class="accordion__move" data-move="1" type="button" aria-label="Переместить объекты вниз">↓</button>
+                    </div>
+                    <div class="accordion__answer" id="answer-objects" hidden>Объект хранит свойства в виде пар «ключ — значение»; значения могут быть функциями, массивами и другими объектами.</div>
+                </article>
+            </div>
+            <p class="status" id="accordion-status" role="status">Исходный порядок.</p>
+        </section>
+
+        <!-- Компонент №9: проверка формы средствами JavaScript. -->
+        <section class="component" id="validation">
+            <div class="component__heading">
+                <span class="component__number">09</span>
+                <h2>Форма с валидацией</h2>
+            </div>
+            <p class="component__description">JavaScript проверяет имя, электронную почту и пароль.</p>
+            <form id="validation-form" class="validation-form" novalidate>
+                <div class="form-field">
+                    <label for="js-name">Имя</label>
+                    <input id="js-name" type="text" placeholder="Иван Иванов" maxlength="50" autocomplete="off" required aria-describedby="js-name-error">
+                    <p class="field-error" id="js-name-error" aria-live="polite"></p>
+                </div>
+                <div class="form-field">
+                    <label for="js-email">Электронная почта</label>
+                    <input id="js-email" type="email" placeholder="name@example.com" autocomplete="off" required aria-describedby="js-email-error">
+                    <p class="field-error" id="js-email-error" aria-live="polite"></p>
+                </div>
+                <div class="form-field">
+                    <label for="js-password">Пароль</label>
+                    <input id="js-password" type="password" placeholder="Не менее 8 символов" autocomplete="new-password" required aria-describedby="js-password-error">
+                    <p class="field-error" id="js-password-error" aria-live="polite"></p>
+                </div>
+                <button type="submit">Проверить данные</button>
+                <p class="status" id="validation-status" role="status"></p>
+            </form>
+            <div class="advanced-link">
+                <span class="advanced-link__label">Усложнённое задание</span>
+                <a class="text-link" href="validation-css.html">Форма с проверкой только HTML + CSS →</a>
+            </div>
+        </section>
+
+        <!-- Компонент №10: список задач. -->
+        <section class="component" id="todo">
+            <div class="component__heading">
+                <span class="component__number">10</span>
+                <h2>To-Do список</h2>
+            </div>
+            <p class="component__description">Добавляйте задачи, отмечайте выполненные и удаляйте их.</p>
+            <form class="inline-form" id="todo-form" novalidate>
+                <label class="visually-hidden" for="todo-input">Новая задача</label>
+                <input type="text" id="todo-input" maxlength="120" placeholder="Введите задачу" required>
+                <button type="submit">Добавить</button>
+            </form>
+            <ul class="todo__list" id="todo-list"></ul>
+            <p class="status" id="todo-empty">Пока нет задач.</p>
+            <p class="status" id="todo-status" role="status"></p>
+        </section>
+
+        <!-- Компонент №13: прогресс-бар. -->
+        <section class="component" id="progress">
+            <div class="component__heading">
+                <span class="component__number">13</span>
+                <h2>Прогресс-бар</h2>
+            </div>
+            <p class="component__description">Изменяйте значение прогресса на 10% или сбросьте его.</p>
+            <div class="progress__header">
+                <span>Выполнено</span>
+                <strong id="progress-value">0%</strong>
+            </div>
+            <div class="progress__track" id="progress-track" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress__fill" id="progress-fill"></div>
+            </div>
+            <div class="button-row">
+                <button id="progress-minus" type="button" class="button-secondary" disabled>−10%</button>
+                <button id="progress-plus" type="button">+10%</button>
+                <button id="progress-reset" type="button" class="button-secondary" disabled>Сброс</button>
+            </div>
+            <p id="progress-status" class="status" role="status">Начало выполнения.</p>
+        </section>
+
+        <!-- Компонент №18: изменение размера шрифта. -->
+        <section class="component" id="font-size">
+            <div class="component__heading">
+                <span class="component__number">18</span>
+                <h2>Переключатель размера шрифта</h2>
+            </div>
+            <p class="component__description">Выберите один из трёх размеров текста.</p>
+            <div class="button-row" role="group" aria-label="Размер шрифта">
+                <button type="button" class="font-size__button button-secondary" data-size="14" aria-pressed="false">14 px</button>
+                <button type="button" class="font-size__button button-secondary" data-size="18" aria-pressed="true">18 px</button>
+                <button type="button" class="font-size__button button-secondary" data-size="24" aria-pressed="false">24 px</button>
+            </div>
+            <div class="font-size__preview" id="font-preview">
+                JavaScript позволяет изменять оформление страницы по действиям пользователя.
+            </div>
+            <p class="status" id="font-status" role="status">Текущий размер: 18 px.</p>
+        </section>
+
+        <!-- Компонент №20: анимация при наведении. -->
+        <section class="component" id="hover">
+            <div class="component__heading">
+                <span class="component__number">20</span>
+                <h2>Анимация при наведении</h2>
+            </div>
+            <p class="component__description">Наведите курсор на карточку или перейдите к ней клавишей Tab.</p>
+            <div class="hover__stage">
+                <div class="hover__card" id="hover-card" tabindex="0" aria-label="Карточка с анимацией при наведении">
+                    <div class="hover__shape" aria-hidden="true">JS</div>
+                    <strong id="hover-label">Наведи на меня</strong>
+                </div>
+            </div>
+            <p class="status" id="hover-status" role="status">Наведите курсор.</p>
+        </section>
+    </main>
+</body>
+</html>
